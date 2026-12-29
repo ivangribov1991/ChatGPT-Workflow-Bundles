@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 3,
+  "revision": 0,
+  "plugins": [],
+  "skills": [],
+  "links": [
+    {
+      "id": "example-link",
+      "name": "Example source",
+      "text": "https://example.org/"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "example-prompt",
+      "name": "Summarize a source",
+      "text": "Read the provided source and summarize its key points in five bullets. Distinguish facts from uncertainty."
+    }
+  ],
+  "sets": [
+    {
+      "id": "example-workflow",
+      "name": "Source summary",
+      "members": [
+        "example-link",
+        "example-prompt"
+      ],
+      "tags": [
+        "Research"
+      ]
+    }
+  ]
+}

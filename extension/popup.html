@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT Workflow Bundles</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.mjs"></script>
+</head>
+<body>
+  <header class="brand">
+    <img src="icons/48.png" alt="" width="38" height="38">
+    <div><h1>ChatGPT Workflow Bundles</h1><p>Bundles of apps, skills, links, and prompts for ChatGPT</p></div>
+  </header>
+  <nav aria-label="Extension settings">
+    <button type="button" data-tab="plugins" aria-current="page">Collection <span id="plugin-count"></span></button>
+    <button type="button" data-tab="sets">Bundles <span id="set-count"></span></button>
+  </nav>
+  <main id="screen" aria-busy="true"><p class="empty">Loading collection…</p></main>
+  <footer>
+    <p id="feedback" role="status" hidden></p>
+    <button type="button" id="restore-composer" class="quiet-button" hidden>Restore the button in ChatGPT</button>
+    <details>
+      <summary>Import and export</summary>
+      <div class="footer-actions">
+        <button type="button" id="import">Import JSON</button>
+        <button type="button" id="export">Download JSON</button>
+      </div>
+    </details>
+    <details>
+      <summary>Diagnostics</summary>
+      <form id="diagnostics">
+        <div class="diagnostic-period">
+          <label>From (UTC)<input type="date" name="from"></label>
+          <label>Through (UTC)<input type="date" name="through"></label>
+        </div>
+        <div class="footer-actions">
+          <button type="submit">Download log</button>
+        </div>
+      </form>
+    </details>
+    <input type="file" id="import-file" accept=".json,application/json" hidden>
+  </footer>
+  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="form-actions">
+        <button type="submit" value="cancel" autofocus>Cancel</button>
+        <button type="submit" value="yes" class="primary" id="confirm-action"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

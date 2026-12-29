@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Workflow Bundles",
+  "version": "0.2.11",
+  "description": "Bundles of apps, skills, links, and prompts for ChatGPT",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://chatgpt.com/*"],
+  "background": { "service_worker": "background.mjs", "type": "module" },
+  "action": {
+    "default_title": "ChatGPT Workflow Bundles",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [{
+    "matches": ["https://chatgpt.com/*"],
+    "js": ["native-menu.js", "set-filter.js", "composer.js"],
+    "run_at": "document_idle"
+  }]
+}
